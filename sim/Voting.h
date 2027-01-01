@@ -36,7 +36,7 @@ inline bool open(const Poll& p) { return p.ballot != 0; }
 
 // Opens a ballot for the players in `voters`, closing an open one without a result
 inline bool begin(Poll& p, const Book& book, u32 ballot, u32 voters, u32 ticks) {
-    if (ballot >= book.ballots || !voters) return false;
+    if (ballot >= book.ballots || !voters || open(p)) return false; // close or cancel the open one first
     p.ballot = ballot + 1;
     p.voters = voters;
     p.left = ticks;
