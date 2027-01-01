@@ -62,5 +62,6 @@ if (voting::step(state.poll, true)) start(voting::close(state.poll, files.book))
 
 ## Version history
 
+- 0.1.2: the game text in Japanese, Chinese (Simplified and Traditional), Spanish, French, German and Brazilian Portuguese (machine translated)
 - 0.1.1: opening a vote while one is open is refused (it used to start over and throw away the votes)
 - 0.1.0: first version
