@@ -1,0 +1,71 @@
+# MealKit UI (hand-written): the open vote, its options and how many picked each (voting module).
+#   use voting modules/voting/ui/vote_window.ui
+# View model: voting::VoteVm (modules/voting/view/VotingView.h). Action: voting.cast (the action's list index is the option).
+@format ui 1
+board vote_window 1920 1080
+  navigation
+  frame window
+    pos 660 220
+    size 600 hug
+    constraints center center
+    visible open
+    layout column
+    gap 16
+    padding 28 32
+    fill #000000D0
+    radius 16
+    frame head
+      size fill hug
+      layout row
+      align center
+      gap 16
+      text title
+        size fill hug
+        content {title}
+        fontSize 36
+        color #FFFFFF
+      end
+      text seconds
+        content {seconds}
+        fontSize 28
+        color #9ED8FF
+      end
+    end
+    frame rows
+      size fill hug
+      layout column
+      gap 8
+      list rows
+      frame row
+        size fill 56
+        layout row
+        align center
+        gap 16
+        padding 0 16
+        fill #FFFFFF14
+        radius 10
+        button voting.cast
+        on hover fill #FFFFFF28
+        on focus stroke 2 #FFD86A
+        text label
+          size fill hug
+          content {title}
+          fontSize 24
+          color #FFFFFF
+          when {mine} color #FFD27A
+        end
+        text mine
+          key voting.yours
+          visible mine
+          fontSize 20
+          color #FFD27A
+        end
+        text votes
+          content {votes}
+          fontSize 26
+          color #FFFFFF
+        end
+      end
+    end
+  end
+end

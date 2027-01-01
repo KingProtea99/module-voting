@@ -1,0 +1,3 @@
+# Voting module text (Korean).
+@format strings 1
+voting.yours = 내 표

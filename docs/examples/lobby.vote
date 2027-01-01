@@ -1,0 +1,17 @@
+# Example ballots: copy to your project's assets/vote/ and edit. (Kept under docs/ so a game does not read it by itself.)
+@format vote 1
+
+ballot map
+  title Next map
+  option harbor Harbor
+  option school Old school
+  option shrine Shrine
+
+ballot mode
+  title Game mode
+  option tag Tag
+  option race Race
+
+ballot ready
+  title Ready?
+  option yes Ready

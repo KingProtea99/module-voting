@@ -1,0 +1,14 @@
+# MealKit source module (docs/MODULES.md in the engine). Read by the engine build and tools\module.ps1.
+@format module 1
+name voting
+version 0.1.0
+engine 0.9.74
+title Voting
+summary Votes between players: pick the map or mode, or check who is ready
+category match
+features Ballots written as text, no code | Time limit and changing your vote | Ties broken the same on every machine | Vote screen
+summary.ko 플레이어 투표: 맵이나 모드 고르기, 준비 확인
+features.ko 코드 없이 글로 쓰는 투표 | 제한 시간과 표 바꾸기 | 모든 기기에서 같은 동점 처리 | 투표 화면
+tags multiplayer lobby poll ready ui
+icon gameplay
+requires sim 0.1
