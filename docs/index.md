@@ -2,7 +2,7 @@
 
 Players pick together: the next map, the game mode, or whether everyone is ready. You write the ballots as text; the module counts, closes the vote on time and breaks ties the same way on every machine.
 
-- Version 0.1.0, engine 0.9.74 or later, requires the `sim` engine module
+- Version 0.1.1, engine 0.9.74 or later, requires the `sim` engine module
 - State: `voting::Poll`, one per match
 - Code: `sim/Voting.h` (rules), `sim/VoteSystem.cpp` (registered system), `view/VotingView.h` (screen), `editor/Demo.cpp` (demo in the editor)
 
@@ -41,6 +41,7 @@ order
 |---|---|
 | Events | `opened`, `voted`, `decided`, `nobody`. `from` picks a ballot (`map`) or a result (`map.school`), so a flow row can act on what won |
 | Actions | `open` (with a ballot, amount = how many players), `cast` (with `ballot.option`, amount = player from 1), `close`, `cancel`, `drop` (amount = player) |
+| One at a time | `open` does nothing while a vote is open: `close` or `cancel` it first |
 | Settings | `voteSeconds`, `endWhenAll` |
 
 ## From code
@@ -57,8 +58,9 @@ if (voting::step(state.poll, true)) start(voting::close(state.poll, files.book))
 
 ## The screen
 
-`assets/ui/vote_window.ui` shows the options, the votes so far and the seconds left. Fill it with `voting::fill(vm, poll, files, localPlayer, ctx.strings)`. The `voting.cast` action's list index is the option; send it to the simulation as a command (`mealkit::sim::sendCommand`).
+`assets/ui/vote_window.ui` shows the options, the votes so far and the seconds left. Fill it with `voting::fill(vm, poll, files, localPlayer, ctx.strings)`. The `voting.cast` action's list index is the option; send it to the simulation as a command (`mealkit::sim::sendCommand`). The screen code takes the engine's strings, so include `mealkit/loc/Strings.h` there.
 
 ## Version history
 
+- 0.1.1: opening a vote while one is open is refused (it used to start over and throw away the votes)
 - 0.1.0: first version

@@ -54,6 +54,7 @@ static void all() {
     CHECK(std::strcmp(files.pickName(1, 1), "mode.race") == 0);
     Poll p;
     CHECK(cast(p, book, 0, 0) == Result::Closed && !begin(p, book, 9, 1, 0) && begin(p, book, 0, 0b111, 0));
+    CHECK(!begin(p, book, 1, 0b111, 0) && p.ballot == 1); // one vote at a time
     CHECK(cast(p, book, 0, 2) == Result::Ok && cast(p, book, 5, 0) == Result::NotVoter && cast(p, book, 1, 7) == Result::Unknown && !allVoted(p));
     CHECK(cast(p, book, 1, 2) == Result::Ok && cast(p, book, 2, 0) == Result::Ok && allVoted(p) && votes(p, 2) == 2);
     VoteVm vm;
